@@ -80,6 +80,22 @@
 }
 /* print-hierarchy:end */
 </style>
+<style data-paper-lead-style>
+ .paper-spotlight{display:none}
+ @media print {
+  .paper-spotlight{
+   display:block!important;box-sizing:border-box;color:#17232e;
+   background:#edf4f6;border:1pt solid #708591;border-inline-start:3pt solid #1c4861;
+   padding:6pt 9pt;margin:0 0 8pt;break-inside:avoid;font:10.5pt/1.4 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;
+   print-color-adjust:exact;-webkit-print-color-adjust:exact;overflow-wrap:anywhere;
+  }
+  body>.paper-spotlight{max-width:100%;margin-inline:0}
+  .paper-spotlight h2{font-size:13pt;color:#1c4861;margin:0 0 3pt;break-after:avoid}
+  .paper-spotlight p{margin:2pt 0;color:#17232e}
+  .paper-spotlight small{display:block;color:#3a4755;margin-top:3pt;font-size:8.5pt}
+  .paper-spotlight b{font-weight:750}
+ }
+ </style>
 </head><body><header><h1>IgA 腎病變臨床決策助理</h1><div>IgAN Navigator · KDIGO 2025 · 醫師教育與臨床輔助</div></header><main><div class="notice">本工具在本機瀏覽器運作，不傳送病人資料。診斷應結合腎臟切片、臨床與病理資料。<b>國際指引不等於台灣健保給付，所有藥品須依最新公告及仿單查核。</b>本頁不取代醫師決策。</div>
 <nav class="tabs"><button data-tab="p0" class="active">病人評估</button><button data-tab="p10" class="">個別化選藥</button><button data-tab="p1" class="">診斷流程</button><button data-tab="p2" class="">藥物治療</button><button data-tab="p3" class="">追蹤評估</button><button data-tab="p9" class="">2026 新藥總覽</button><button data-tab="p4" class="">台灣健保</button><button data-tab="p5" class="">病例教學</button><button data-tab="p6" class="">知識測驗</button><button data-tab="p8" class="">診療心智圖</button><button data-tab="p7" class="">文獻來源</button></nav>
 <section class="panel active" id="p0"><div class="card home-update"><h2>2026 IgAN 新藥核准資訊</h2><p>首頁已整合最新美國 FDA 與台灣 TFDA 的 IgAN 適應症核准對照；<b>藥品核准與健保給付應分開查核</b>。</p><button type="button" id="homeDecisionJump" class="primary">輸入病人與切片資料，產生個別化選藥建議</button> <div class="home-status-grid"><div><strong>Nefecon（耐賦康）</strong><span>美國 FDA：正式核准</span><span>台灣 TFDA：IgAN 已核准</span></div><div><strong>Atrasentan（Vanrafia）</strong><span>美國 FDA：加速核准</span><span>台灣 TFDA：IgAN 已核准</span></div><div><strong>Iptacopan（Fabhalta）</strong><span>美國 FDA：IgAN 正式核准</span><span>台灣 TFDA：已有 PNH 藥證；IgAN 未確認</span></div></div><button type="button" id="homeDrugJump" class="primary">查看完整 FDA／TFDA 核准比較與新藥選擇</button><p class="muted">核准資訊查核：2026-11-06。其他新藥及詳細藥證請至完整比較頁，健保規範請以最新公告為準。</p></div><div class="cols"><div class="card"><h2>病人臨床資料</h2><div class="grid"><div><label>年齡（歲）</label><input id="age" type="number" value="42" min="1"></div><div><label>eGFR（mL/min/1.73m²）</label><input id="egfr" type="number" value="62" min="1"></div><div><label>UPCR（mg/g）</label><input id="upcr" type="number" value="1250" min="0"></div><div><label>收縮壓（mmHg）</label><input id="sbp" type="number" value="132" min="50"></div><div><label>近一年 eGFR 變化</label><input id="delta" type="number" value="-3"></div><div><label>腎切片</label><select id="bx"><option value="yes">已確認原發 IgAN</option><option value="no">尚未切片</option><option value="uncertain">非典型／其他</option></select></div></div><h3>Oxford MEST-C</h3><div class="grid"><select id="m"><option value="unknown">M未提供</option><option>M0</option><option>M1</option></select><select id="e"><option value="unknown">E未提供</option><option>E0</option><option>E1</option></select><select id="s"><option value="unknown">S未提供</option><option>S0</option><option>S1</option></select><select id="t"><option value="unknown">T未提供</option><option>T0</option><option>T1</option><option>T2</option></select><select id="c"><option value="unknown">C未提供</option><option>C0</option><option>C1</option><option>C2</option></select></div><h3>特殊情境</h3><label><input id="preg" type="checkbox"> 懷孕／備孕</label><label><input id="rpg" type="checkbox"> 快速進展性腎炎疑慮</label><label><input id="inf" type="checkbox"> 活動性感染</label><label><input id="neph" type="checkbox"> 腎病症候群</label><label><input id="ras" type="checkbox" checked> 已使用 ACEi/ARB</label><button class="primary" id="assess">產生評估</button> <button id="print">列印</button></div><div class="card"><h2>個別化處置摘要</h2><div id="out" aria-live="polite"></div><p class="muted">UPCR mg/g 僅用作蛋白尿追蹤的近似判讀，不能與 24 小時尿蛋白 g/day 精確互換。MEST-C 不可單獨決定免疫抑制治療。本工具不提供未驗證的預測機率。</p></div></div></section>
@@ -454,4 +470,48 @@ $('decisionPrint').onclick=()=>window.print();
 $('homeDecisionJump').onclick=()=>tab('p10');
 
 assess();track();if(location.hash)tab(location.hash.slice(1));
-</script></body></html>
+</script><script data-paper-lead-rules>
+ (() => {
+  const config={"file":"index.html","rows":[["決策摘要","#decisionResult h2, #decisionResult h3"]]};
+  const wraps = '#paper-spotlight';
+  const clear=()=>document.querySelector(wraps)?.remove();
+  const normalize=s=>String(s).replace(/\s+/g,' ').trim();
+  function shown(node,root,locked){
+   for(let cur=node;cur&&cur!==root;cur=cur.parentElement){
+    if(cur.hidden||cur.getAttribute('aria-hidden')==='true'||cur.style.display==='none'||cur.classList.contains('empty')||cur.classList.contains('d-none'))return false;
+    if(!locked){const st=getComputedStyle(cur);if(st.display==='none'||st.visibility==='hidden')return false;}
+   }
+   return !!node?.isConnected;
+  }
+  function prepare(){
+   clear();
+   const root=config.scope?document.querySelector(config.scope):document.body;
+   if(!root||(!config.locked&&!shown(root,document.documentElement,false)))return;
+   if(config.guard&&!config.guard.some(sel=>[...root.querySelectorAll(sel)].some(n=>shown(n,root,config.locked))))return;
+   const rows=[];let size=0;
+   for(const [label,selector] of config.rows){
+    const values=[...new Set([...root.querySelectorAll(selector)]
+      .filter(n=>shown(n,root,config.locked))
+      .map(n=>normalize(n.innerText||n.textContent))
+      .filter(t=>t&&t.length<=220&&!/^(?:[-—–.]+|待輸入|待填寫|未填|未評估|尚未產生報告。?)$/.test(t)&&!/^(?:請(?:先)?輸入|尚未填寫|尚未評估)/.test(t)))];
+    const joined=values.join('；');
+    if(joined&&joined.length<=250&&size+joined.length<=550){ rows.push([label,joined]);size+=joined.length; }
+   }
+   if(!rows.length)return;
+   const panel=document.createElement('aside');panel.className='paper-spotlight';panel.id='paper-spotlight';
+   const head=document.createElement('h2');head.textContent='列印重點';panel.append(head);
+   for(const [label,value] of rows){
+    const p=document.createElement('p'),b=document.createElement('b');
+    b.textContent=label+'：';p.append(b,document.createTextNode(value));panel.append(p);
+   }
+   const note=document.createElement('small');note.textContent='摘自本頁既有結果；完整判讀與限制見下方。';panel.append(note);
+   const title=[...root.querySelectorAll(config.title||':scope > h1,:scope > .print-header,:scope > .print-head,:scope > header')].find(n=>n.parentElement===root&&shown(n,root,config.locked));
+   if(title)title.after(panel);else root.prepend(panel);
+  }
+  const wire=()=>window.addEventListener('beforeprint',prepare);
+  if(document.readyState==='complete')wire();else window.addEventListener('load',wire,{once:true});
+  window.addEventListener('afterprint',clear);
+  window.addEventListener('pagehide',clear);
+ })();
+ </script>
+</body></html>
